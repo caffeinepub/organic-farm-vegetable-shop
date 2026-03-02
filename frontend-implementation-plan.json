@@ -1,0 +1,85 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Organic Farm Vegetable Order App Frontend",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Create customer-facing order page with vegetable browsing, selection, and order submission form",
+      "acceptanceCriteria": [
+        "Customers can view all available vegetables with their details.",
+        "Customers can select one or more vegetables and set a quantity for each.",
+        "Form includes fields for full name and delivery address.",
+        "Submitting the form sends the order to the backend.",
+        "A success message is shown after a successful order submission.",
+        "Validation prevents submission if name, address, or no vegetables are selected."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OrderPage.tsx",
+          "operation": "create",
+          "description": "Create customer order page that fetches vegetables using getVegetables(), displays them in a browsable list with name, description, unit, and price, provides quantity selectors for each vegetable, includes input fields for customer full name and delivery address, validates that at least one vegetable with quantity > 0 is selected along with name and address before submission, calls submitOrder() with the collected data, shows a success message after successful submission, and uses the generated image frontend/public/assets/generated/vegetable-basket.dim_400x400.png as a decorative element on the page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for OrderPage at the root path ('/') so customers can access the order form directly upon visiting the app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create farmer/admin orders dashboard displaying all submitted orders with full details",
+      "acceptanceCriteria": [
+        "Farmer dashboard lists all submitted orders.",
+        "Each order card/row shows customer name, address, selected vegetables with quantities, order ID, and submission timestamp.",
+        "Orders are sorted with the most recent first.",
+        "Dashboard updates when new orders are placed."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin/farmer dashboard page that fetches all orders using getAllOrders(), displays each order in a card or table row showing order ID, customer name, delivery address, list of ordered vegetables with quantities, and timestamp, sorts orders with most recent first, and refreshes order list on mount to show latest submissions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for AdminDashboard at '/admin' path and include a navigation link or button on the order page that allows the farmer to access the admin dashboard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply warm, nature-inspired visual theme with earthy greens and soil tones across the entire app",
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette using greens and warm earthy tones.",
+        "Typography is clean and legible throughout.",
+        "The visual style evokes an organic, farm-fresh feel.",
+        "No blue or purple colors are used as primary branding colors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update Tailwind theme configuration to define a custom color palette using earthy greens (e.g., sage, forest green, olive) and warm soil tones (e.g., terracotta, sandy brown, cream) as primary and accent colors, ensure no blue or purple are used as primary branding colors, and configure typography settings for clean, readable fonts."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply global styles using the defined earthy color palette, set base typography for body and headings with clean readable fonts, add the generated hero banner image frontend/public/assets/generated/farm-hero.dim_1200x400.png as a reusable background or header element styling, and ensure consistent spacing and organic visual feel across all pages."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a Layout component that wraps all pages, includes the generated hero banner image frontend/public/assets/generated/farm-hero.dim_1200x400.png in the header section, applies consistent padding and background colors using the nature-inspired theme, and provides a consistent navigation structure for customer and admin views."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent branding and theme application across OrderPage and AdminDashboard."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Motoko actor defining Vegetable and Order types, initializing 8 vegetables, and exposing query/update methods to get vegetables, submit orders, and retrieve all orders.",
+  "feature_evidence.json": "Feature evidence report mapping three implemented features (order page, admin dashboard, visual theme) to their source files, components, and test IDs with high confidence.",
+  "frontend-file-summaries.txt": "JSON document containing one-line summaries for each frontend source file, describing their roles in the app.",
+  "frontend/index.css": "Tailwind base CSS file defining OKLCH-based CSS custom properties for light and dark mode color tokens used throughout the UI.",
+  "frontend/index.html": "Minimal HTML entry point titled 'Organic Farm Vegetable Shop' that mounts the React app via a root div and module script.",
+  "frontend/src/App.tsx": "Root React component that sets up TanStack Router with two routes (OrderPage at '/' and AdminDashboard at '/admin') wrapped in a shared Layout with a Toaster.",
+  "frontend/src/components/Layout.tsx": "Shared page layout with a forest-green header/nav, hero banner image, main content area, and branded footer with navigation between order and admin views.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an authenticated or anonymous ICP actor using React Query, invalidating dependent queries whenever the identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity authentication hook and provider that manages AuthClient lifecycle, login/logout state, and exposes identity context to the component tree.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching vegetables, fetching all orders, and submitting a new order (with cache invalidation) via the backend actor.",
+  "frontend/src/index.css": "Global CSS file that imports Google Fonts (Playfair Display, Inter), sets up Tailwind directives, and defines an earthy green OKLCH color palette as CSS custom properties for both light and dark modes.",
+  "frontend/src/main.tsx": "React app entry point that wraps the App component with QueryClientProvider (React Query) and InternetIdentityProvider before mounting to the DOM.",
+  "frontend/src/pages/AdminDashboard.tsx": "Admin/farmer dashboard page that fetches and displays all submitted orders with stats (total orders, items sold) and a refresh button, rendering each order in a sorted card list.",
+  "frontend/src/pages/OrderPage.tsx": "Customer-facing order page that lists available vegetables with quantity selectors, collects customer name and delivery address, validates input, and submits the order via mutation with a success confirmation screen.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the theme with custom earthy color tokens (forest, sage, cream, terracotta, soil), Playfair Display/Inter font families, OKLCH-based semantic color variables, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Project state metadata file tracking schema version, feature requests, existing implemented features, architectural notes, and image requirements for the organic farming vegetable order form app."
+}

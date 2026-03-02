@@ -1,0 +1,68 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-03-02T09:50:21.735Z",
+  "summary": "The diff implements most requirements well: backend stores 8+ vegetables with required fields, order submission and retrieval are implemented, customer order page and admin dashboard are built, and a warm earthy theme is applied. However, there are notable gaps: the backend Order type is missing a timestamp field, orders are sorted by ID as a proxy for timestamp rather than a real timestamp, and the vegetable basket image is not referenced anywhere in the frontend.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Each order is assigned a unique ID and timestamp.",
+      "reason": "The backend Order type has no timestamp field. Orders receive an ID via the orderCounter map key, but no creation timestamp is stored or returned. The admin dashboard explicitly acknowledges this: 'Orders don't have timestamps in the backend, so we use order ID as a proxy'.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/AdminDashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Each order card/row shows submission timestamp.",
+      "reason": "Because no timestamp is stored in the backend, the admin dashboard shows 'Order #<id>' as a proxy instead of an actual submission timestamp.",
+      "evidence": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ]
+    },
+    {
+      "requirement": "The vegetable basket image (vegetable-basket.dim_400x400.png) should be used in the app.",
+      "reason": "The build request requires a vegetable basket illustration image. The hero banner image (farm-hero.dim_1200x400.png) is referenced in Layout.tsx, but the vegetable basket image is not referenced anywhere in the diff.",
+      "evidence": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/pages/OrderPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Stats bar on the admin dashboard showing Total Orders and Items Ordered counts",
+      "reason": "The build request only asks for an orders dashboard listing order details. Aggregate stats cards were not requested.",
+      "evidence": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ]
+    },
+    {
+      "description": "Dark mode CSS theme support",
+      "reason": "The build request specifies a warm nature-inspired theme with earthy greens and soil tones but does not mention dark mode support. A full dark mode color palette is implemented in index.css.",
+      "evidence": [
+        "frontend/src/index.css"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminDashboard.tsx",
+    "frontend/src/pages/OrderPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

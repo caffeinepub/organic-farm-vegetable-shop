@@ -1,0 +1,119 @@
+{
+  "kind": "build_request",
+  "title": "Organic Farm Vegetable Order App",
+  "projectName": "Farm Fresh Orders",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Store a list of available vegetables on the backend. Each vegetable should have a name, description, unit (e.g., 'per bunch', 'per kg'), and price. Pre-populate with at least 8 sample organic vegetables.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I have an organic farming plot and I want to sell the vegetables in it"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores a stable list of vegetables with name, description, unit, and price fields.",
+        "At least 8 vegetables are pre-populated as sample data.",
+        "A query function returns all available vegetables."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement an order submission feature on the backend. An order must capture: customer full name, delivery address, and a list of selected vegetables with their quantities. Store all submitted orders persistently.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "They should be able to enter their address and name and also know what vegetables they want and I should get all that information."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend accepts and persists orders containing customer name, address, and a list of vegetable selections with quantities.",
+        "Each order is assigned a unique ID and timestamp.",
+        "A query function returns all stored orders for the farmer/admin view."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a customer-facing order page where the user can browse the list of available vegetables (with name, description, unit, and price), select items and specify quantities, enter their full name and delivery address, and submit their order.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "They should be able to enter their address and name and also know what vegetables they want"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customers can view all available vegetables with their details.",
+        "Customers can select one or more vegetables and set a quantity for each.",
+        "Form includes fields for full name and delivery address.",
+        "Submitting the form sends the order to the backend.",
+        "A success message is shown after a successful order submission.",
+        "Validation prevents submission if name, address, or no vegetables are selected."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a farmer/admin orders dashboard page where all submitted orders are displayed. Each order entry should show the customer's name, delivery address, the list of ordered vegetables with quantities, order timestamp, and a unique order ID.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "I should get all that information"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Farmer dashboard lists all submitted orders.",
+        "Each order card/row shows customer name, address, selected vegetables with quantities, order ID, and submission timestamp.",
+        "Orders are sorted with the most recent first.",
+        "Dashboard updates when new orders are placed."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a warm, nature-inspired visual theme across the entire app. Use earthy greens and warm soil tones for the color palette, clean readable typography, and a fresh farm-market layout. Enforce this style consistently on all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette using greens and warm earthy tones.",
+        "Typography is clean and legible throughout.",
+        "The visual style evokes an organic, farm-fresh feel.",
+        "No blue or purple colors are used as primary branding colors."
+      ]
+    }
+  ],
+  "constraints": [
+    "All order data must be stored in the Motoko backend canister — no external databases.",
+    "Do not use real payment processing; this is a simple order form without checkout/payment.",
+    "Do not modify any files under frontend/src/hooks/ or frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "User authentication or login for customers.",
+    "Payment or checkout integration.",
+    "Real-time order notifications.",
+    "Order editing or cancellation by customers.",
+    "Inventory management or stock tracking."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Warm hero banner with lush green vegetable garden rows under soft natural light, earthy and inviting atmosphere (farm-hero.dim_1200x400.png)",
+      "Simple flat illustration of an assorted vegetable basket with carrots, tomatoes, leafy greens and radishes on a warm cream background (vegetable-basket.dim_400x400.png)"
+    ],
+    "edits": []
+  }
+}

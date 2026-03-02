@@ -1,0 +1,9 @@
+{
+  "frontend/src/App.tsx": "Main app entry with TanStack Router setup, defining routes for the order page (/) and admin dashboard (/admin), wrapped in a Layout component with a Toaster for notifications.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations — fetching vegetables, fetching all orders, and submitting a new order with cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Shared layout wrapper with a forest-green header, farm hero banner image, navigation links between order and admin views, and a branded footer with caffeine.ai attribution.",
+  "frontend/src/pages/OrderPage.tsx": "Customer-facing order page with a vegetable grid (quantity selectors), order basket summary, customer name/address form, validation, and a success confirmation screen.",
+  "frontend/src/pages/AdminDashboard.tsx": "Farmer dashboard displaying all orders sorted by most recent first, with stats cards, and detailed order cards showing customer info, delivery address, and itemized vegetable selections.",
+  "frontend/src/index.css": "Global styles with earthy OKLCH color tokens (forest green, sage, cream, terracotta), Playfair Display for headings and Inter for body text, light and dark mode support.",
+  "frontend/tailwind.config.js": "Tailwind config with custom earthy color tokens (forest, sage, cream, terracotta, soil), Playfair Display/Inter font families, and standard shadcn/ui theme extensions."
+}

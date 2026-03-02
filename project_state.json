@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A simple organic farming vegetable order form web app. Customers can browse available vegetables, enter their name and address, and place an order. The farmer receives all order information.",
+  "architectural_notes": [
+    "Simple single-page order form app; no authentication required for customers",
+    "Orders stored and displayed in an admin/farmer view"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Warm hero banner with lush green vegetable garden rows under soft natural light, earthy and inviting atmosphere (farm-hero.dim_1200x400.png)\n- Simple flat illustration of an assorted vegetable basket with carrots, tomatoes, leafy greens and radishes on a warm cream background (vegetable-basket.dim_400x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-customer-facing-order-page-where-the-user-can-browse-the-list-of-available-vegetables-with-name-description-unit-and-price-select-items-and-specify-quantities-enter-their-full-name-and-delivery-address-and-submit-their-order",
+      "title": "Create a customer-facing order page where the user can browse the list of available vegetables (with name, description, unit, and price), select items and specify quantities, enter their full name and delivery address, and submit their order.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-farmer-admin-orders-dashboard-page-where-all-submitted-orders-are-displayed-each-order-entry-should-show-the-customer-s-name-delivery-address-the-list-of-ordered-vegetables-with-quantities-order-timestamp-and-a-unique-order-id",
+      "title": "Create a farmer/admin orders dashboard page where all submitted orders are displayed. Each order entry should show the customer's name, delivery address, the list of ordered vegetables with quantities, order timestamp, and a unique order ID.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-warm-nature-inspired-visual-theme-across-the-entire-app-use-earthy-greens-and-warm-soil-tones-for-the-color-palette-clean-readable-typography-and-a-fresh-farm-market-layout-enforce-this-style-consistently-on-all-pages",
+      "title": "Apply a warm, nature-inspired visual theme across the entire app. Use earthy greens and warm soil tones for the color palette, clean readable typography, and a fresh farm-market layout. Enforce this style consistently on all pages.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Display a list of available vegetables for customers to choose from",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Order form where customer enters their name and address",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Customer selects which vegetables they want (and quantity)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Farmer/admin view to see all submitted orders with customer details and selected vegetables",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Store a list of available vegetables on the backend. Each vegetable should have a name, description, unit (e.g., 'per bunch', 'per kg'), and price. Pre-populate with at least 8 sample organic vegetables.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement an order submission feature on the backend. An order must capture: customer full name, delivery address, and a list of selected vegetables with their quantities. Store all submitted orders persistently.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Organic Farm Vegetable Shop",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
